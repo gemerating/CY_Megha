@@ -69,3 +69,11 @@ These examples use different processes: the 2014 report describes flavored spher
 
 Hephy is a balloon sculpture in present-day Delhi, tied to its creator's bicycle and carried through streets and markets. He watches the city through his convex reflections; people walking away remain in his frame a little longer. Hephy wants to stay airborne and invite people into his fictional world, while resisting the handling and pressure that could bring the encounter to an ugly end. His material and the desire around him are fleeting.
 
+
+
+# 3. Tzins
+
+
+
+
+
