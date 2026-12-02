@@ -7,7 +7,7 @@ I am decoration. My life elongated, I have been dressed and styled. Not so fresh
 I peel when I am probed, I stand packaged, preserved until there's hunger in the room. The reveal is designed to suit your suits and streets.
 
 
-HEPHY (animal balloon)
+# HEPHY (animal balloon)
 
 
 i was just blown up and molded into one of many amalgamated animalistic designs of my creator . I look quite like those around me. the rest are as soft, light, colourful and voluminous. we reflect light in curious convex ways and please the gazes we meet. some admire the art, few desire it. some see the beauty, the transience and the ugly matt rubber while some give into the seduction. There's a lot to witness. Humans, their walk, their bikes, their cars, their tempers and their honking. thousands of blinking lights and the colourless sky. we are tied to a bicycle. it moves, we are moved from time to time in search of the more intuitive. we are more than mere toys to be played with. We are figurative sculptures. People get attached to us almost as soon as they see us. we cant be played with unless it is make-believe. I see a smaller four legged creature approaching. it seems to be complicated like the humans. my creator pets it and i look at those around me to guess what some of us look like. {an idea, the gen art balloon figure changes its form depending on ig the rules} 
