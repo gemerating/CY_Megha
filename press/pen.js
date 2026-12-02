@@ -52,7 +52,7 @@ function esc(s) { return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").
 
 // createPen(width, height) in mm. Draw with it, then call toSVG().
 export function createPen(width, height) {
-  var items = [], state = { stroke: "#111110", weight: 0.35, fill: "none", layer: "ink" };
+  var items = [], defs = [], state = { stroke: "#111110", weight: 0.35, fill: "none", layer: "ink" };
   function attrs() {
     return 'stroke="' + esc(state.stroke) + '" stroke-width="' + n(state.weight) + '" fill="' + esc(state.fill) + '"';
   }
@@ -63,6 +63,14 @@ export function createPen(width, height) {
     weight: function (mm) { state.weight = mm; return this; },   // line width in mm (pen size)
     fill: function (c) { state.fill = c || "none"; return this; },// plotters ignore fills
     layer: function (name) { state.layer = name; return this; }, // one layer per pen
+    linearGradient: function (id, stops) {
+      var markup = stops.map(function (stop) {
+        var offset = typeof stop[0] === "number" ? (stop[0] * 100) + "%" : stop[0];
+        return '<stop offset="' + esc(offset) + '" stop-color="' + esc(stop[1]) + '"/>';
+      }).join("");
+      defs.push('<linearGradient id="' + esc(id) + '" x1="0%" y1="0%" x2="100%" y2="100%">' + markup + "</linearGradient>");
+      return this;
+    },
     line: function (x1, y1, x2, y2) { add('<line x1="' + n(x1) + '" y1="' + n(y1) + '" x2="' + n(x2) + '" y2="' + n(y2) + '" ' + attrs() + "/>"); return this; },
     polyline: function (pts, closed) {
       if (!pts || pts.length < 2) return this;
@@ -80,7 +88,8 @@ export function createPen(width, height) {
       var body = layers.map(function (l) { return '<g id="' + esc(l) + '" inkscape:groupmode="layer" inkscape:label="' + esc(l) + '">' + by[l].join("") + "</g>"; }).join("\n");
       var bg = opts.background ? '<rect width="100%" height="100%" fill="' + esc(opts.background) + '"/>' : "";
       var meta = opts.title ? "<title>" + esc(opts.title) + "</title>" : "";
-      return '<svg xmlns="http://www.w3.org/2000/svg" xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape" width="' + n(width) + 'mm" height="' + n(height) + 'mm" viewBox="0 0 ' + n(width) + " " + n(height) + '" stroke-linecap="round" stroke-linejoin="round">' + meta + bg + "\n" + body + "\n</svg>";
+      var defMarkup = defs.length ? "<defs>" + defs.join("") + "</defs>" : "";
+      return '<svg xmlns="http://www.w3.org/2000/svg" xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape" width="' + n(width) + 'mm" height="' + n(height) + 'mm" viewBox="0 0 ' + n(width) + " " + n(height) + '" stroke-linecap="round" stroke-linejoin="round">' + meta + defMarkup + bg + "\n" + body + "\n</svg>";
     }
   };
 }

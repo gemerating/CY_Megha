@@ -5,13 +5,10 @@
   "background": "#34265f",
   "seed": 1,
   "params": [
-    { "key": "stretch", "label": "Stretch", "type": "range", "min": 0.75, "max": 1.35, "step": 0.05, "value": 1, "reason": "My shape is pulled from a limited length of balloon." },
-    { "key": "density", "label": "Landscape density", "type": "range", "min": 0.6, "max": 1.5, "step": 0.05, "value": 1, "reason": "This controls how densely Hephy's world gathers around the figure." },
-    { "key": "convexity", "label": "Orbit spread", "type": "range", "min": 0.3, "max": 1, "step": 0.05, "value": 0.7, "reason": "This widens or narrows the convex path of passing reflections." },
-    { "key": "echoes", "label": "Echoes", "type": "range", "min": 2, "max": 10, "step": 1, "value": 6, "reason": "Each echo is a trace of a gaze moving away from me." },
-    { "key": "linger", "label": "Gaze linger", "type": "range", "min": 0.1, "max": 1, "step": 0.05, "value": 0.6, "reason": "The departing gaze stays in my curved field for part of its cycle." },
-    { "key": "phase", "label": "Cycle phase", "type": "range", "min": 0, "max": 360, "step": 1, "value": 45, "reason": "This sets where the wheel-like reflections sit in the still image." },
-    { "key": "pen", "label": "Pen (mm)", "type": "range", "min": 0.15, "max": 0.7, "step": 0.05, "value": 0.3, "reason": "A fine stroke keeps my outline and reflections distinct." },
-    { "key": "ink", "label": "Outline", "type": "color", "value": "#261B52", "reason": "A deep outline keeps Hephy legible within the vivid landscape." }
+    { "key": "count", "label": "Hephy count", "type": "range", "min": 2, "max": 4, "step": 2, "value": 4, "reason": "Choose two or four figures, arranged in rows across the page." },
+    { "key": "size", "label": "Figure size", "type": "range", "min": 0.65, "max": 1, "step": 0.05, "value": 0.82, "reason": "Set how large each Hephy appears within the landscape." },
+    { "key": "density", "label": "Landscape density", "type": "range", "min": 0.6, "max": 1.5, "step": 0.05, "value": 1, "reason": "Change how densely the landscape gathers around the figures." },
+    { "key": "stretch", "label": "Balloon stretch", "type": "range", "min": 0.75, "max": 1.35, "step": 0.05, "value": 1, "reason": "Stretch or compress ellipse forms across both Hephy and the landscape." },
+    { "key": "hues", "label": "Hue palette", "type": "select", "value": "Orange + dusky pink", "options": ["Orange + dusky pink", "Light blue + pink"], "reason": "Choose a hue family; gradients shade the large volumes and balloon forms." }
   ]
 }
