@@ -20,6 +20,10 @@ Day 3. Five possible computational metaphors for Cabble. The third was chosen fo
 
 ## What the others got wrong
 
+#Hephy metaphor
+
+convex mirror with fleeting reflections of passersby. 
+
 
 - **Customized interface:** what data would I be extracting from an individual from whom the website is designed? how much time is needed and what decides does the interface serve as? 
 - **Read-only file:** very interesting but it only focuses on the perishable aspect of the fruit.
