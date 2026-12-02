@@ -10,17 +10,18 @@ Hephy is one balloon sculpture in present-day Delhi, carried on its creator’s 
 
 ## The image
 
-Each print shows Hephy as an extraterrestrial animal that still reads as a being: a long body, raised head and muzzle, four legs, a tail, and a few feelers. The balloon forms use outward-bulging curves. Short, open reflection arcs travel around the whole figure in a wheel-like cycle; a departing gaze remains briefly before fading. The bicycle is suggested by this motion, not drawn as another figure.
+Each print shows Hephy as a familiar balloon animal with an otherworldly presence: a horizontal sausage-like body, a lifted head and muzzle, rounded legs, and a long raised tail. Every balloon part is an ellipse, with no straight segments. Reflection marks are open elliptical arcs that travel around the whole figure in a wheel-like cycle; a departing gaze remains briefly before fading. The bicycle is suggested by this motion, not drawn as another figure.
 
 Each print is a still moment. Different seeds create different balloon forms and different moments in the reflection cycle. A series of prints can read as movement over time.
 
 ## Rules
 
-1. Draw one recognizable, side-facing animal figure with balloon-like body, head, legs, and tail forms. Give it a few extraterrestrial traits, such as feelers and an unusual eye.
-2. Keep the drawn curves outward-bulging. Use short, open reflection arcs rather than closed rings or a central reflection bubble.
-3. Move the arcs around the whole figure on a wheel-like path. Let a departing gaze linger briefly before fading.
-4. Keep the echoes abstract. Do not draw recognizable people or other balloon-animal figures.
-5. Make each output a single static image. Use a seed to choose a repeatable form and moment in the cycle.
+1. Draw one recognizable side-facing balloon animal, using an elongated torso, clustered round legs, a raised head and muzzle, and a long lifted tail.
+2. Let the creature's asymmetrical form and moving reflections carry its alien quality; draw no eyes.
+3. Make every balloon part an ellipse. Use no straight lines or segments.
+4. Move the arcs around the whole figure on a wheel-like path. Let a departing gaze linger briefly before fading.
+5. Keep the echoes abstract. Do not draw recognizable people or other balloon-animal figures.
+6. Make each output a single static image. Use a seed to choose a repeatable form and moment in the cycle.
 
 ## Inputs
 
@@ -29,7 +30,6 @@ The press seed and a small set of dials. The reflection echoes are generated fro
 ## Parameters to explore
 
 - **Stretch:** how elongated or compressed Hephy’s balloon form becomes.
-- **Feelers:** how many small alien appendages rise from the head.
 - **Orbit spread:** how widely the convex reflection path travels around the figure.
 - **Echo linger:** how many traces of a departing gaze remain visible.
 - **Cycle phase:** where the echoes sit around the wheel-like path in this still moment.

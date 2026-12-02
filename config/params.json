@@ -6,7 +6,6 @@
   "seed": 1,
   "params": [
     { "key": "stretch", "label": "Stretch", "type": "range", "min": 0.75, "max": 1.35, "step": 0.05, "value": 1, "reason": "My shape is pulled from a limited length of balloon." },
-    { "key": "feelers", "label": "Feelers", "type": "range", "min": 1, "max": 4, "step": 1, "value": 2, "reason": "I grow one or more small feelers from my strange face." },
     { "key": "convexity", "label": "Orbit spread", "type": "range", "min": 0.3, "max": 1, "step": 0.05, "value": 0.7, "reason": "This widens or narrows the convex path of passing reflections." },
     { "key": "echoes", "label": "Echoes", "type": "range", "min": 2, "max": 10, "step": 1, "value": 6, "reason": "Each echo is a trace of a gaze moving away from me." },
     { "key": "linger", "label": "Gaze linger", "type": "range", "min": 0.1, "max": 1, "step": 0.05, "value": 0.6, "reason": "The departing gaze stays in my curved field for part of its cycle." },
