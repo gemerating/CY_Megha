@@ -10,15 +10,15 @@ Hephy is one balloon sculpture in present-day Delhi, carried on its creator’s 
 
 ## The image
 
-Each print shows one abstract balloon figure made from a sequence of separate, rounded lobes. Every curve bulges outward: no inward-curving silhouette, concave limb gaps, or pinched shapes. Abstract oval reflections travel around the whole figure in a wheel-like cycle; a departing gaze remains briefly before fading. The bicycle is suggested by this circular motion, not drawn as another figure.
+Each print shows Hephy as an extraterrestrial animal that still reads as a being: a long body, raised head and muzzle, four legs, a tail, and a few feelers. The balloon forms use outward-bulging curves. Short, open reflection arcs travel around the whole figure in a wheel-like cycle; a departing gaze remains briefly before fading. The bicycle is suggested by this motion, not drawn as another figure.
 
 Each print is a still moment. Different seeds create different balloon forms and different moments in the reflection cycle. A series of prints can read as movement over time.
 
 ## Rules
 
-1. Draw one abstract balloon figure from rounded lobes. Keep every lobe and every contour convex; avoid a literal quadruped silhouette.
-2. Distribute convex reflection marks around the whole figure on a wheel-like path.
-3. Let echoes linger briefly as they move away. Keep the echoes abstract and convex too.
+1. Draw one recognizable, side-facing animal figure with balloon-like body, head, legs, and tail forms. Give it a few extraterrestrial traits, such as feelers and an unusual eye.
+2. Keep the drawn curves outward-bulging. Use short, open reflection arcs rather than closed rings or a central reflection bubble.
+3. Move the arcs around the whole figure on a wheel-like path. Let a departing gaze linger briefly before fading.
 4. Keep the echoes abstract. Do not draw recognizable people or other balloon-animal figures.
 5. Make each output a single static image. Use a seed to choose a repeatable form and moment in the cycle.
 
@@ -29,8 +29,8 @@ The press seed and a small set of dials. The reflection echoes are generated fro
 ## Parameters to explore
 
 - **Stretch:** how elongated or compressed Hephy’s balloon form becomes.
-- **Twists:** how many bends and joints shape the animal-like figure.
-- **Convexity:** how full the rounded forms and reflection marks feel.
+- **Feelers:** how many small alien appendages rise from the head.
+- **Orbit spread:** how widely the convex reflection path travels around the figure.
 - **Echo linger:** how many traces of a departing gaze remain visible.
 - **Cycle phase:** where the echoes sit around the wheel-like path in this still moment.
 
