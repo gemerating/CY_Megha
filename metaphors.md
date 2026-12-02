@@ -20,7 +20,7 @@ Day 3. Five possible computational metaphors for Cabble. The third was chosen fo
 
 ## What the others got wrong
 
-#Hephy metaphor
+# Hephy metaphor
 
 convex mirror with fleeting reflections of passersby. 
 
