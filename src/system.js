@@ -1,40 +1,14 @@
-// Hephy · one balloon figure and a wheel of abstract reflections
-// Each seed fixes one figure and one still moment in the reflection cycle.
+// Hephy · an abstract balloon figure built only from outward-bulging forms.
+// Each seed fixes the arrangement and one still moment in the reflection cycle.
 
-function capsule(pen, x1, y1, x2, y2, r) {
-  var dx = x2 - x1, dy = y2 - y1;
-  var length = Math.sqrt(dx * dx + dy * dy) || 1;
-  var nx = -dy / length * r, ny = dx / length * r;
-
-  var d = "M " + (x1 + nx) + " " + (y1 + ny)
-    + " L " + (x2 + nx) + " " + (y2 + ny)
-    + " A " + r + " " + r + " 0 0 1 " + (x2 - nx) + " " + (y2 - ny)
-    + " L " + (x1 - nx) + " " + (y1 - ny)
-    + " A " + r + " " + r + " 0 0 1 " + (x1 + nx) + " " + (y1 + ny)
-    + " Z";
-
-  pen.path(d);
-}
-
-function ellipseArc(pen, cx, cy, rx, ry, start, end, steps) {
-  var points = [];
+function ellipse(pen, cx, cy, rx, ry, rotation, steps) {
+  var points = [], c = Math.cos(rotation), s = Math.sin(rotation);
   for (var i = 0; i <= steps; i++) {
-    var a = start + (end - start) * i / steps;
-    points.push([cx + Math.cos(a) * rx, cy + Math.sin(a) * ry]);
+    var a = Math.PI * 2 * i / steps;
+    var x = Math.cos(a) * rx, y = Math.sin(a) * ry;
+    points.push([cx + x * c - y * s, cy + x * s + y * c]);
   }
   pen.polyline(points);
-}
-
-function pinch(pen, x, y, angle, size) {
-  var dx = Math.cos(angle) * size;
-  var dy = Math.sin(angle) * size;
-  var nx = -Math.sin(angle) * size * 0.34;
-  var ny = Math.cos(angle) * size * 0.34;
-
-  pen.line(x - dx * 0.48 - nx, y - dy * 0.48 - ny,
-           x + dx * 0.48 + nx, y + dy * 0.48 + ny);
-  pen.line(x - dx * 0.48 + nx, y - dy * 0.48 + ny,
-           x + dx * 0.48 - nx, y + dy * 0.48 - ny);
 }
 
 export function draw(pen, p, chance, page) {
@@ -42,87 +16,69 @@ export function draw(pen, p, chance, page) {
   var room = Math.min(page.width - 2 * margin, page.height - 2 * margin);
   var unit = room / 300;
   var cx = page.width / 2;
-  var cy = page.height * 0.51 + chance.range(-5, 5) * unit;
-
+  var cy = page.height * 0.5 + chance.range(-4, 4) * unit;
   var stretch = p.stretch || 1;
-  var bodyHalf = 58 * unit * stretch * chance.range(0.94, 1.06);
-  var bodyY = cy + 5 * unit;
-  var bodyTilt = chance.range(-5, 5) * unit;
-  var headLean = chance.range(-8, 8) * unit;
-  var legSway = chance.range(-5, 5) * unit;
   var penWidth = p.pen || 0.3;
   var ink = p.ink || "#22212a";
+  var formTilt = chance.range(-0.12, 0.12);
 
   pen.stroke(ink).weight(penWidth);
 
-  // Connected balloon sections make one abstract animal-like figure.
-  capsule(pen, cx - bodyHalf, bodyY + bodyTilt,
-                cx + bodyHalf, bodyY - bodyTilt, 23 * unit);
+  // One abstract, buoyant figure: a vertical sequence of convex balloon lobes.
+  // The lobes stay distinct so the outline never pinches inward into limbs.
+  var lobes = [
+    { x: -10, y: -105, rx: 27, ry: 29, r: -0.12 },
+    { x: 9, y: -35, rx: 33, ry: 34, r: 0.14 },
+    { x: -4, y: 38, rx: 40, ry: 42, r: -0.08 },
+    { x: 12, y: 111, rx: 29, ry: 29, r: 0.12 }
+  ];
+  var stretchJitter = chance.range(0.94, 1.06);
+  lobes.forEach(function (lobe, i) {
+    var drift = chance.range(-4, 4) * unit;
+    ellipse(pen,
+      cx + (lobe.x * unit) + drift,
+      cy + (lobe.y * unit * stretch * stretchJitter),
+      lobe.rx * unit * chance.range(0.94, 1.06),
+      lobe.ry * unit,
+      lobe.r + formTilt,
+      48);
+  });
 
-  var neckX = cx + bodyHalf * 0.62;
-  var neckTopX = cx + bodyHalf * 0.96 + headLean;
-  var headY = bodyY - 62 * unit;
+  // Round knot marks make the tied sections legible without sharp pinches.
+  pen.weight(penWidth * 0.72);
+  [-72, -2, 80].forEach(function (y, i) {
+    var x = (i % 2 === 0 ? 0 : 4) * unit;
+    ellipse(pen, cx + x, cy + y * unit * stretch, 3.2 * unit, 3.2 * unit, 0, 24);
+  });
 
-  capsule(pen, neckX, bodyY - 10 * unit,
-                neckTopX, headY + 8 * unit, 13 * unit);
-  capsule(pen, neckTopX - 5 * unit, headY + 8 * unit,
-                neckTopX + 22 * unit, headY, 14 * unit);
-  capsule(pen, neckTopX + 13 * unit, headY + 3 * unit,
-                neckTopX + 35 * unit, headY + 8 * unit, 8 * unit);
-  capsule(pen, neckTopX - 2 * unit, headY - 3 * unit,
-                neckTopX + 3 * unit, headY - 22 * unit, 5 * unit);
-
-  // Four narrow balloon limbs and a tail keep the material visible as a figure.
-  capsule(pen, cx - bodyHalf * 0.62, bodyY + 9 * unit,
-                cx - bodyHalf * 0.64 - legSway, bodyY + 72 * unit, 8 * unit);
-  capsule(pen, cx - bodyHalf * 0.20, bodyY + 11 * unit,
-                cx - bodyHalf * 0.24 + legSway, bodyY + 76 * unit, 8 * unit);
-  capsule(pen, cx + bodyHalf * 0.28, bodyY + 8 * unit,
-                cx + bodyHalf * 0.30 - legSway, bodyY + 70 * unit, 8 * unit);
-  capsule(pen, cx + bodyHalf * 0.66, bodyY + 3 * unit,
-                cx + bodyHalf * 0.74 + legSway, bodyY + 66 * unit, 8 * unit);
-  capsule(pen, cx - bodyHalf * 0.94, bodyY,
-                cx - bodyHalf * 1.38, bodyY - 27 * unit, 7 * unit);
-
-  var twistCount = Math.max(2, Math.round(p.twists || 5));
-  for (var t = 1; t <= twistCount; t++) {
-    var along = -0.72 + 1.44 * t / (twistCount + 1);
-    pinch(pen, cx + bodyHalf * along, bodyY, 0, 4.5 * unit);
-  }
-  pinch(pen, neckX, bodyY - 8 * unit, -0.7, 5 * unit);
-  pinch(pen, neckTopX, headY + 8 * unit, -0.2, 4 * unit);
-
-  // A convex field carries abstract, fading echoes around a wheel-like path.
+  // Convex reflection echoes travel around the whole figure like a wheel.
+  // Each trace is a closed oval, placed across the composition rather than
+  // held inside a single central reflection window.
   var convexity = p.convexity == null ? 0.7 : p.convexity;
-  var fieldX = cx, fieldY = bodyY - 2 * unit;
-  var rx = bodyHalf * (0.43 + 0.24 * convexity);
-  var ry = unit * (8 + 10 * convexity);
-  var echoCount = Math.max(2, Math.round(p.echoes || 5));
+  var orbitX = unit * (57 + 15 * convexity);
+  var orbitY = unit * (119 + 18 * convexity) * stretch;
+  var echoCount = Math.max(2, Math.round(p.echoes || 6));
   var linger = p.linger || 0.6;
-  var phase = (p.phase || 0) * Math.PI / 180 + chance.range(-0.12, 0.12);
-
-  pen.weight(penWidth * 0.62);
-  ellipseArc(pen, fieldX, fieldY, rx, ry, 0, Math.PI * 2, 48);
-
+  var phase = (p.phase || 0) * Math.PI / 180 + chance.range(-0.1, 0.1);
   var step = Math.PI * 2 / echoCount * linger;
+
+  pen.weight(penWidth * 0.58);
   for (var e = 0; e < echoCount; e++) {
     var age = e / echoCount;
     var angle = phase - e * step;
-    var halfArc = 0.20 * (1 - age * 0.72);
-    ellipseArc(pen, fieldX, fieldY, rx, ry,
-      angle - halfArc, angle + halfArc, 8);
-
-    // Older echoes are shorter and lighter in detail, so they seem to fade.
-    if (e % 2 === 0 && age < 0.8) {
-      ellipseArc(pen, fieldX, fieldY, rx * 0.88, ry * 0.78,
-        angle - halfArc * 0.56, angle + halfArc * 0.56, 5);
+    var x = cx + Math.cos(angle) * orbitX;
+    var y = cy + Math.sin(angle) * orbitY;
+    var size = (7 + 6 * (1 - age)) * unit;
+    ellipse(pen, x, y, size, size * (0.7 + 0.15 * convexity), angle, 32);
+    if (e < echoCount - 1 && e % 2 === 0) {
+      ellipse(pen, x, y, size * 0.48, size * 0.34, angle, 24);
     }
   }
 
-  // A few curved glints suggest the soft shine of stretched rubber.
+  // Broad, outward-curving shine marks sit on separate balloon lobes.
   pen.weight(penWidth * 0.42);
-  ellipseArc(pen, cx - bodyHalf * 0.28, bodyY - 3 * unit,
-    bodyHalf * 0.20, 8 * unit, Math.PI * 1.05, Math.PI * 1.72, 12);
-  ellipseArc(pen, neckTopX + 2 * unit, headY,
-    5 * unit, 9 * unit, Math.PI * 1.1, Math.PI * 1.8, 8);
+  ellipse(pen, cx - 15 * unit, cy - 104 * unit * stretch,
+    7 * unit, 12 * unit, -0.2, 32);
+  ellipse(pen, cx + 18 * unit, cy + 37 * unit * stretch,
+    8 * unit, 14 * unit, 0.25, 32);
 }
